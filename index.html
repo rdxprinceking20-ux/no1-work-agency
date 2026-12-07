@@ -118,5 +118,43 @@ document.querySelectorAll(".whatsapp-link").forEach(link => {
   }
 });
 </script>
+
+<script>
+const SUPABASE_PROJECT_URL =
+  "https://jwajgykzsambeaesfqwa.supabase.co";
+
+const SUPABASE_PUBLIC_KEY =
+  "YAHAN_APNI_PUBLISHABLE_KEY_PASTE_KARO";
+
+async function testSupabaseConnection() {
+  try {
+    const response = await fetch(
+      SUPABASE_PROJECT_URL + "/auth/v1/settings",
+      {
+        method: "GET",
+        headers: {
+          apikey: SUPABASE_PUBLIC_KEY
+          const SUPABASE_PUBLIC_KEY =
+  "sb_publishable_0ZMm8qisgsbUufJWOeH_aw_L0tq_Que";
+        }
+      }
+    );
+
+    if (response.ok) {
+      alert("SUCCESS! Supabase Connection Working!");
+      console.log("Supabase Connected:", await response.json());
+    } else {
+      alert("Supabase Error: " + response.status);
+      console.log(await response.text());
+    }
+
+  } catch (error) {
+    alert("Connection Failed: " + error.message);
+    console.error(error);
+  }
+}
+
+testSupabaseConnection();
+</script>
 </body>
 </html>
