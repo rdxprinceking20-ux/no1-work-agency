@@ -242,11 +242,15 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     nameLabel.textContent = "Full Name";
 
-  } catch (error) {
-    message.textContent = "Registration Error: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Create Account";
+} catch (error) {
+  console.error("SUPABASE REGISTRATION ERROR:", error);
+
+  message.textContent =
+    "ERROR: " + (error.message || JSON.stringify(error));
+
+} finally {
+  button.disabled = false;
+  button.textContent = "Create Account";
   }
 });
 </script>
